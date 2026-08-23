@@ -121,6 +121,12 @@ p.body { position: relative; z-index: 2; margin: 28px 0 0; font-size: 27px; line
 .quote .author { margin: 20px 0 0; font-size: 23px; font-weight: 700; color: #141414; }
 .quote .title  { margin: 4px 0 0; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #77706A; }
 
+/* The generated hero image. A band rather than a full bleed: the copy has to
+   stay on a flat ground to survive whatever the image model returned. */
+.hero { position: relative; z-index: 1; margin: 0 -80px 34px; height: 340px; overflow: hidden; }
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 -30px 40px -20px #faf7f2; }
+
 .page-no { position: absolute; bottom: 44px; left: 0; right: 0; text-align: center; font-size: 19px; font-weight: 600; color: #77706A; z-index: 2; }
 """
 
@@ -162,8 +168,12 @@ def _stickers(names: list[str] | None) -> str:
 
 def _slide(data: dict, index: int, total: int) -> str:
     headline = data.get("headline", "")
+    hero = data.get("hero_data_uri")
     big = "" if len(headline) < 52 else " small"
-    parts = [f'<h1 class="h{big}">{_mark(headline, data.get("highlights"))}</h1>']
+    parts = []
+    if hero:
+        parts.append(f'<div class="hero"><img src="{hero}" alt=""></div>')
+    parts.append(f'<h1 class="h{big}">{_mark(headline, data.get("highlights"))}</h1>')
 
     if data.get("body"):
         parts.append(f'<p class="body">{_esc(data["body"])}</p>')
@@ -182,6 +192,30 @@ def _slide(data: dict, index: int, total: int) -> str:
         parts.append(f'<div class="page-no">{index} / {total - 1}</div>')
 
     return f'<div class="slide">{"".join(parts)}</div>'
+
+
+def attach_hero(deck: dict, image_path: str | None, slide_index: int = 0) -> dict:
+    """Inline an image into one slide as a data URI.
+
+    Inlined rather than linked because the renderer calls set_content() with no
+    base URL, so a relative src has nothing to resolve against and would print
+    an empty box. Data URIs make the document self-contained.
+    """
+    if not image_path:
+        return deck
+    import base64
+    import mimetypes
+    from pathlib import Path
+
+    path = Path(image_path)
+    if not path.exists():
+        return deck
+    mime = mimetypes.guess_type(path.name)[0] or "image/png"
+    uri = f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode()}"
+    slides = deck.get("slides") or []
+    if 0 <= slide_index < len(slides):
+        slides[slide_index]["hero_data_uri"] = uri
+    return deck
 
 
 def build_html(deck: dict) -> str:

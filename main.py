@@ -21,6 +21,8 @@ from agents.image_generator import generate_from_reference
 from agents.image_searcher import search_and_download_image
 from agents.post_generator import generate_social_post
 from agents.resume_parser import load_resume_text, parse_resume
+from services.pdf_renderer import render_pdf_sync
+from templates.scrapbook import attach_hero, build_html
 from services import gathos_client
 
 
@@ -112,6 +114,7 @@ def run(source: str, render: bool = False) -> dict:
     # directly. That keeps the composition and lighting of a real scene while
     # producing an original, text-free image at the ratio the post needs — and it
     # sidesteps the licence question that publishing a searched photo would raise.
+    asset = None
     if render:
         reference = image["local_path"] if image else None
         log("5/5 render", "redrawing from the downloaded photo"
@@ -140,8 +143,43 @@ def run(source: str, render: bool = False) -> dict:
     else:
         log("5/5 render", "skipped (pass --render to enable)")
 
+    # -- 6. the deliverable --------------------------------------------------
+    #
+    # Everything above produces parts: copy, a photo, a generated image. This is
+    # the step that makes them a post. Chromium prints the multipage PDF that
+    # LinkedIn takes for a document post directly, so there is no
+    # PNG-then-assemble stage, and the text is laid out by a real engine rather
+    # than positioned from an estimated glyph width.
+    asset = asset if render else None
+    slides = result.get("slides") or []
+    pdf_path = None
+    if slides:
+        deck = {"theme": "y2k_scrapbook", "slides": slides}
+        # Decorations are not asked of the model - it has no view on where a
+        # sticker should sit. They are dealt round here instead.
+        rotation = [["cherry.png", "star.png"], ["sparkle.png", "arrow.png"],
+                    ["star.png", "cursor.png"], ["cherry.png", "sparkle.png"]]
+        for n, slide in enumerate(deck["slides"]):
+            slide.setdefault("decorations", rotation[n % len(rotation)])
+        # The generated art goes on the cover; inside pages stay flat so the copy
+        # never competes with whatever the image model returned.
+        deck = attach_hero(deck, asset, slide_index=0)
+
+        pdf_path = config.DOWNLOAD_DIR / f"carousel-{prompt_id}.pdf"
+        t = time.time()
+        try:
+            render_pdf_sync(build_html(deck), pdf_path)
+            log("6/6 deck", f"{len(slides)} slides -> {pdf_path.name} "
+                            f"({pdf_path.stat().st_size / 1024:.0f} KB) in {time.time() - t:.1f}s")
+        except Exception as err:
+            log("6/6 deck", f"FAILED: {err}")
+            pdf_path = None
+    else:
+        log("6/6 deck", "no slides in the model response - caption only")
+
     log("done", f"{time.time() - started:.1f}s total")
-    return {"resume_id": resume_id, "image_id": image_id, "prompt_id": prompt_id, **result}
+    return {"resume_id": resume_id, "image_id": image_id, "prompt_id": prompt_id,
+            "pdf": str(pdf_path) if pdf_path else None, **result}
 
 
 def main() -> None:
@@ -156,6 +194,8 @@ def main() -> None:
     print("POST")
     print("=" * 76)
     print(out.get("post_content", ""))
+    if out.get("pdf"):
+        print(f"\nCAROUSEL PDF: {out['pdf']}")
     print("\n" + "-" * 76)
     print("ART DIRECTION")
     print("-" * 76)
