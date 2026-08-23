@@ -10,3 +10,6 @@ assets/downloads/*
 # Real resumes are personal data — never commit one.
 resume.pdf
 *.pdf
+
+# Generated test output. The JSON is kept, the PNGs are regenerable.
+assets/v2-test/*.png

@@ -1,0 +1,93 @@
+{
+  "post_theme_used": "Slow software is a system-design problem, not a hardware problem.",
+  "hook_formula": "authority_flex",
+  "image_description": "Professional headshot of Alex Chen in a modern tech office setting. Alex is wearing a sleek dark charcoal crewneck sweater, looking directly at the camera with a confident, friendly expression. Soft studio lighting with a subtle dark blue background blur.",
+  "post_content": "After optimizing systems handling 1.5M daily requests, I learned one hard truth:\n\nSlow software is a system design problem, not a hardware problem.\n\nThrowing bigger servers at bad code just burns money.\n\nHere is how we optimized our architecture:\n\n1. Swapped direct DB calls for Redis caching (850ms down to 120ms).\n2. Redesigned Node.js services for 35% higher throughput.\n3. Shifted compute to AWS Lambda to cut infra costs 20%.\n4. Refactored frontend to React and TypeScript for 42% faster loads.\n\nFix the design first.\n\nScale second.\n\nSpeed is built into the architecture.\n\nRepost to help someone in your network.\n\nFollow Alex Chen for more software engineering tips.",
+  "hashtags": [
+    "#SoftwareEngineering",
+    "#SystemDesign",
+    "#WebDevelopment"
+  ],
+  "design_system": {
+    "palette_name": "Tech Navy & Electric Blue",
+    "bg_hex": "#0A1628",
+    "accent_hex": "#2D7FF9",
+    "text_hex": "#FFFFFF",
+    "font_direction": "Bold geometric sans-serif (Archivo Black style) with high contrast uppercase headers"
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "slide_type": "hook",
+      "headline": "Slow Software Is a Design Problem.",
+      "body": "Not a hardware problem. Here is how to fix it.",
+      "badge": "SWIPE",
+      "text_layout": "headline centered upper-third, body directly below, badge top-right corner",
+      "image_prompt": "Deep navy background with abstract glowing electric blue node network lines at the bottom, top 60% empty for text overlay, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    },
+    {
+      "slide_number": 2,
+      "slide_type": "promise",
+      "headline": "Stop Buying Bigger Servers",
+      "body": "More CPU will not fix bad architecture. Smart systems save time and money.",
+      "badge": null,
+      "text_layout": "headline upper-third left-aligned, body below with accent line divider",
+      "image_prompt": "Deep navy background with a simple minimalist graphic of a server rack splitting into glowing geometric blocks at the bottom, top 60% empty for text overlay, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    },
+    {
+      "slide_number": 3,
+      "slide_type": "content",
+      "headline": "Cache Before Querying",
+      "body": "Cut PostgreSQL query times from 850ms to 120ms using Redis caching and targeted indexing.",
+      "badge": "1",
+      "text_layout": "badge top-left, headline upper-third, body middle left-aligned",
+      "image_prompt": "Deep navy background with a sleek lightning bolt vector icon in electric blue at the bottom right, top 60% empty for text overlay, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    },
+    {
+      "slide_number": 4,
+      "slide_type": "content",
+      "headline": "Streamline Core Services",
+      "body": "Re-architected Node.js microservices handling 1.5M daily requests for a 35% throughput gain.",
+      "badge": "2",
+      "text_layout": "badge top-left, headline upper-third, body middle left-aligned",
+      "image_prompt": "Deep navy background with a minimal vector diagram of parallel data streams in electric blue at the bottom, top 60% empty for text overlay, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    },
+    {
+      "slide_number": 5,
+      "slide_type": "content",
+      "headline": "Offload Heavy Compute",
+      "body": "Moved event-driven workloads to AWS Lambda, cutting overall infrastructure costs by 20%.",
+      "badge": "3",
+      "text_layout": "badge top-left, headline upper-third, body middle left-aligned",
+      "image_prompt": "Deep navy background with a minimal vector icon of a cloud computing trigger symbol in electric blue at the bottom right, top 60% empty for text overlay, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    },
+    {
+      "slide_number": 6,
+      "slide_type": "content",
+      "headline": "Optimize the Frontend",
+      "body": "Migrated legacy frontend to React and TypeScript, driving 42% faster initial page loads.",
+      "badge": "4",
+      "text_layout": "badge top-left, headline upper-third, body middle left-aligned",
+      "image_prompt": "Deep navy background with a clean vector speed gauge graphic in electric blue at the bottom, top 60% empty for text overlay, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    },
+    {
+      "slide_number": 7,
+      "slide_type": "recap",
+      "headline": "Steal This System:",
+      "body": "1. Redis caching\n2. Node.js microservices\n3. AWS Lambda offloading\n4. React/TS frontend",
+      "badge": "TL;DR",
+      "text_layout": "badge top-left, headline upper-third, body structured checklist centered",
+      "image_prompt": "Deep navy background with four subtle electric blue horizontal line accents across the bottom, top 60% empty for text overlay, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    },
+    {
+      "slide_number": 8,
+      "slide_type": "cta",
+      "headline": "Alex Chen",
+      "body": "Full Stack Engineer\n\nFollow for system design tips.\nRepost if this helped.",
+      "badge": null,
+      "text_layout": "headshot placeholder centered top, name middle, body bottom centered",
+      "image_prompt": "Deep navy background with a centered circular electric blue outline frame in the upper third for headshot overlay, clean vector accents at bottom, flat vector illustration, minimal, bold single accent color, clean negative space, no text, no letters, no words, 4:5 portrait"
+    }
+  ],
+  "cover_image_prompt": "Deep navy background featuring an abstract futuristic 3D vector representation of high-speed data flow and microservices in electric blue and white, clean negative space at top, no text, no letters, 4:5 portrait"
+}
